@@ -1,0 +1,176 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEasy</title>
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        🛍 ShopEasy
+    </div>
+
+    <!-- Search -->
+
+    <form method="GET" action="/" class="search-box">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Search products..."
+            value="{{ request.GET.q }}"
+        >
+
+        <button type="submit">
+            🔍
+        </button>
+
+    </form>
+
+    <!-- Menu -->
+
+ <div class="menu">
+
+    <a href="/">🏠 Home</a>
+
+    <a href="/cart/">🛒 Cart</a>
+
+    <a href="/admin/">⚙ Admin</a>
+
+    {% if user.is_authenticated %}
+
+        <span>👋 {{ user.username }}</span>
+
+        <a href="/logout/">Logout</a>
+
+    {% else %}
+
+        <a href="/login/">Login</a>
+
+        <a href="/register/">Register</a>
+
+    {% endif %}
+
+</div>   
+
+</nav>
+
+<!-- Heading -->
+
+<h1>🛍 Our Products</h1>
+
+<div class="top-bar">
+
+    <a href="/cart/">
+
+        <button>
+            🛒 View Cart
+        </button>
+
+    </a>
+
+</div>
+
+<!-- Products -->
+
+<div class="product-container">
+
+{% for product in products %}
+
+<div class="product">
+
+    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+
+    <h2>{{ product.name }}</h2>
+
+    <p class="price">
+        ₹{{ product.price }}
+    </p>
+
+    <p class="description">
+        {{ product.description }}
+    </p>
+
+    <div class="buttons">
+
+        <a href="/product/{{ product.id }}/">
+
+            <button class="details-btn">
+                View Details
+            </button>
+
+        </a>
+
+        <button
+            class="cart-btn"
+            onclick="addToCart(
+                '{{ product.id }}',
+                '{{ product.name|escapejs }}',
+                '{{ product.price }}',
+                '{{ product.image.url }}'
+            )">
+
+            Add to Cart
+
+        </button>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<h2 style="text-align:center;">
+    No Products Found
+</h2>
+
+{% endfor %}
+
+</div>
+
+<script>
+
+function addToCart(id,name,price,image){
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+
+        id:id,
+        name:name,
+        price:Number(price),
+        image:image
+
+    });
+
+    localStorage.setItem("cart",JSON.stringify(cart));
+
+    alert(name + " added to cart successfully!");
+
+}
+
+</script>
+
+<footer class="footer">
+
+    <p>
+        © 2026 ShopEasy | Developed by Lakshmi Hasini
+    </p>
+
+</footer>
+
+</body>
+</html>

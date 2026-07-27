@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Success</title>
+
+    <style>
+        body{
+            font-family:Arial;
+            background:#f5f5f5;
+            text-align:center;
+            padding:80px;
+        }
+
+        .card{
+            background:white;
+            width:400px;
+            margin:auto;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+
+        button{
+            background:green;
+            color:white;
+            border:none;
+            padding:12px 25px;
+            border-radius:5px;
+            cursor:pointer;
+            font-size:16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>🎉 Order Placed Successfully!</h1>
+
+<p>Thank you for shopping with ShopEasy.</p>
+
+<a href="/">
+    <button>Continue Shopping</button>
+</a>
+
+</div>
+
+<script>
+    // Clear cart after successful order
+    localStorage.removeItem("cart");
+</script>
+
+</body>
+</html>
